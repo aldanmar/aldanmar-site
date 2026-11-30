@@ -3,28 +3,43 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://deanwestbury.com/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://deanwestbury.com/assets/aistudio/ForSaleByOwnerIcon_3ec8a888.jpg</image:loc>
-      <image:title>Aldanmar Apartments (Casa Santana) — Beachfront Triplex For Sale, Puerto Galera, Philippines</image:title>
-      <image:caption>Direct beachfront triplex villa for sale by owner at 164 Dulangan Road, Puerto Galera, Philippines.</image:caption>
+      <image:loc>https://deanwestbury.com/assets/aistudio/AldanmarFullView_7dc3f492.jpg</image:loc>
+      <image:title>Aldanmar Apartments (Casa Santana) — Full Aerial Beachfront View with Rooftop Solar, Puerto Galera, Philippines</image:title>
+      <image:caption>High-resolution aerial coastal view of the three-story beachfront triplex villa with 6KW rooftop solar panels at 164 Dulangan Road, Dulangan Beach, Puerto Galera.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://deanwestbury.com/assets/drive/red/BuildingViewFromBeach-2010.jpg</image:loc>
+      <image:loc>https://deanwestbury.com/assets/aistudio/AldanmarAI-image_b5fe7499.jpg</image:loc>
       <image:title>Casa Santana Elevation from Dulangan Beach</image:title>
-      <image:caption>Three-tier coastal elevation viewed straight from the sandy shoreline showing all three private apartment levels.</image:caption>
+      <image:caption>Three-tier coastal elevation viewed from the sandy shoreline of Dulangan Beach showing coastal stairs and terraced oceanfront decks.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://deanwestbury.com/assets/aistudio/ViewFromWater_9389de11.jpg</image:loc>
+      <image:title>Casa Santana Viewed from Dulangan Bay Waterline</image:title>
+      <image:caption>Direct ocean-level approach from the calm waters of Dulangan Bay looking toward the beachfront retaining wall, gated stairs, and three terraced villa levels.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://deanwestbury.com/assets/drive/blue/Front3.jpg</image:loc>
-      <image:title>164 Dulangan Road Entrance &amp; Villa Frontage</image:title>
+      <image:title>Road Front</image:title>
       <image:caption>Upper road-level frontage along 164 Dulangan Road with gated vehicle entry and tropical tree canopy.</image:caption>
     </image:image>
     <image:image>
+      <image:loc>https://deanwestbury.com/assets/drive/green/RoadFront.jpg</image:loc>
+      <image:title>Road Front</image:title>
+      <image:caption>Concrete road access on 164 Dulangan Road with dedicated exterior steps leading down to the apartments and beach.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://deanwestbury.com/assets/drive/blue/Garage.jpg</image:loc>
+      <image:title>Road Front</image:title>
+      <image:caption>Private covered garage accommodating 1 medium car plus off-road space for 5 motorcycles.</image:caption>
+    </image:image>
+    <image:image>
       <image:loc>https://deanwestbury.com/assets/drive/blue/TerraceView.jpg</image:loc>
-      <image:title>Panoramic Bay Vista from Upper Veranda</image:title>
-      <image:caption>Sweeping ocean and mountain vista across Dulangan Bay looking toward Verde Island Passage.</image:caption>
+      <image:title>East Sunrise View</image:title>
+      <image:caption>Sweeping east sunrise ocean and mountain vista across Dulangan Bay looking toward Verde Island Passage.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://deanwestbury.com/assets/drive/green/BeachView.jpg</image:loc>
@@ -35,21 +50,6 @@
       <image:loc>https://deanwestbury.com/assets/drive/green/BeachGate.jpg</image:loc>
       <image:title>Private Beachfront Gate &amp; Shoreline Path</image:title>
       <image:caption>Secured private gate stepping directly onto Dulangan Beach with coral reef waters steps away.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://deanwestbury.com/assets/drive/blue/Garage.jpg</image:loc>
-      <image:title>Enclosed 1-Car Garage &amp; Off-Road Motorcycle Parking</image:title>
-      <image:caption>Private covered garage accommodating 1 medium car plus off-road space for 5 motorcycles.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://deanwestbury.com/assets/drive/green/RoadFront.jpg</image:loc>
-      <image:title>Dulangan Road Gate &amp; Exterior Pathway</image:title>
-      <image:caption>Concrete road access on 164 Dulangan Road with dedicated exterior steps leading down to the apartments and beach.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://deanwestbury.com/assets/drive/red/front.jpg</image:loc>
-      <image:title>Front Building Facade &amp; Mature Tropical Palms</image:title>
-      <image:caption>Private gated walkways and coastal garden landscaping framing the apartment entrances.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://deanwestbury.com/assets/drive/floorplans/AldanmarFloorPlan-1stFloor.png</image:loc>
@@ -89,7 +89,7 @@
   </url>
   <url>
     <loc>https://deanwestbury.com/?unit=blue</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -169,8 +169,8 @@
     </image:image>
     <image:image>
       <image:loc>https://deanwestbury.com/assets/drive/blue/TerraceView.jpg</image:loc>
-      <image:title>The Blue Apartment — Panoramic Ocean &amp; Bay View</image:title>
-      <image:caption>Direct coastal outlook over Dulangan Bay captured from The Blue Apartment.</image:caption>
+      <image:title>The Blue Apartment — East Sunrise View</image:title>
+      <image:caption>East-facing sunrise view across Dulangan Bay captured from The Blue Apartment.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://deanwestbury.com/assets/drive/blue/Terrace2.jpg</image:loc>
@@ -220,7 +220,7 @@
   </url>
   <url>
     <loc>https://deanwestbury.com/?unit=red</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -319,19 +319,14 @@
       <image:caption>Internal staircase connecting the living floor to the bedroom &amp; terrace level.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://deanwestbury.com/assets/drive/red/front.jpg</image:loc>
-      <image:title>The Red Apartment — Building Exterior &amp; Frontage</image:title>
+      <image:loc>https://deanwestbury.com/assets/aistudio/AldanmarAI-image_b5fe7499.jpg</image:loc>
+      <image:title>Casa Santana — Multi-Level Facade from Dulangan Beach</image:title>
       <image:caption>Exterior structural elevation of Aldanmar Apartments at 164 Dulangan Road.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://deanwestbury.com/assets/drive/red/Inclusions.jpg</image:loc>
       <image:title>The Red Apartment — Furnished Inclusions &amp; Amenities Sheet</image:title>
       <image:caption>Archive summary of fixtures, appliances, and furnishings included with The Red Apartment.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://deanwestbury.com/assets/drive/red/BuildingViewFromBeach-2010.jpg</image:loc>
-      <image:title>Casa Santana — Multi-Level Facade from Dulangan Beach</image:title>
-      <image:caption>Exterior structural elevation of Aldanmar Apartments at 164 Dulangan Road.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://deanwestbury.com/assets/drive/floorplans/AldanmarFloorPlan-1stFloor.png</image:loc>
@@ -361,7 +356,7 @@
   </url>
   <url>
     <loc>https://deanwestbury.com/?unit=green</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>

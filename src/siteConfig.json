@@ -19,7 +19,7 @@
   "homeSeoMeta": {
     "title": "Beachfront Triplex Apartments for Sale in Puerto Galera PH",
     "description": "Casa Santana is a 210 sqm beachfront residential triplex for sale on Dulangan Beach, Puerto Galera Philippines, featuring three self-contained apartments.",
-    "ogImage": "https://deanwestbury.com/assets/aistudio/ForSaleByOwnerIcon_3ec8a888.jpg",
+    "ogImage": "https://deanwestbury.com/assets/aistudio/AldanmarFullView_7dc3f492.jpg",
     "ogType": "website",
     "twitterCard": "summary_large_image",
     "keywords": "Puerto Galera real estate Philippines, beachfront apartments for sale, Dulangan Beach property, Casa Santana, triplex villa Philippines"
@@ -31,27 +31,37 @@
   "externalViews": [
     {
       "id": "view-hero",
-      "title": "Aldanmar Apartments (Casa Santana) — For Sale by Owner & Builder",
-      "fileName": "ForSaleByOwnerIcon_3ec8a888.jpg",
-      "size": "96 KB",
-      "modified": "Featured Photo",
+      "title": "Aldanmar Apartments (Casa Santana) — Full Aerial Beachfront View",
+      "fileName": "AldanmarFullView_7dc3f492.jpg",
+      "size": "3.9 MB",
+      "modified": "Featured Aerial Photo",
       "category": "exterior",
-      "image": "./assets/aistudio/ForSaleByOwnerIcon_3ec8a888.jpg",
-      "caption": "Direct beachfront triplex property at 164 Dulangan Road, Puerto Galera with private terraced balconies overlooking Dulangan Beach."
+      "image": "./assets/aistudio/AldanmarFullView_7dc3f492.jpg",
+      "caption": "Full aerial beachfront view of the three-tier triplex villa at 164 Dulangan Road showing rooftop solar panels, ocean terraces, and direct steps onto Dulangan Beach."
     },
     {
       "id": "view-beach-facade",
       "title": "Casa Santana Elevation from Dulangan Beach",
-      "fileName": "BuildingViewFromBeach-2010.jpg",
-      "size": "43 KB",
-      "modified": "1 Feb 2014",
+      "fileName": "AldanmarAI-image_b5fe7499.jpg",
+      "size": "3.3 MB",
+      "modified": "Beachfront Elevation",
       "category": "exterior",
-      "image": "./assets/drive/red/BuildingViewFromBeach-2010.jpg",
-      "caption": "Three-tier coastal elevation viewed straight from the sandy shoreline showing all three private apartment levels."
+      "image": "./assets/aistudio/AldanmarAI-image_b5fe7499.jpg",
+      "caption": "Three-tier coastal elevation viewed from the sandy shoreline of Dulangan Beach showing coastal stairs and terraced oceanfront decks."
+    },
+    {
+      "id": "view-water-approach",
+      "title": "Casa Santana Viewed from Dulangan Bay Waterline",
+      "fileName": "ViewFromWater_9389de11.jpg",
+      "size": "113 KB",
+      "modified": "Waterline View",
+      "category": "exterior",
+      "image": "./assets/aistudio/ViewFromWater_9389de11.jpg",
+      "caption": "Direct ocean-level approach from the calm waters of Dulangan Bay looking toward the beachfront retaining wall, gated stairs, and three terraced villa levels."
     },
     {
       "id": "view-road-front",
-      "title": "164 Dulangan Road Entrance & Villa Frontage",
+      "title": "Road Front",
       "fileName": "Front3.jpg",
       "size": "130 KB",
       "modified": "3 Aug 2014",
@@ -60,14 +70,34 @@
       "caption": "Upper road-level frontage along 164 Dulangan Road with gated vehicle entry and tropical tree canopy."
     },
     {
+      "id": "view-road-access",
+      "title": "Road Front",
+      "fileName": "RoadFront.jpg",
+      "size": "101 KB",
+      "modified": "26 Jul 2014",
+      "category": "grounds",
+      "image": "./assets/drive/green/RoadFront.jpg",
+      "caption": "Concrete road access on 164 Dulangan Road with dedicated exterior steps leading down to the apartments and beach."
+    },
+    {
+      "id": "view-garage",
+      "title": "Road Front",
+      "fileName": "Garage.jpg",
+      "size": "30 KB",
+      "modified": "3 Aug 2014",
+      "category": "grounds",
+      "image": "./assets/drive/blue/Garage.jpg",
+      "caption": "Private covered garage accommodating 1 medium car plus off-road space for 5 motorcycles."
+    },
+    {
       "id": "view-terrace-bay",
-      "title": "Panoramic Bay Vista from Upper Veranda",
+      "title": "East Sunrise View",
       "fileName": "TerraceView.jpg",
       "size": "79 KB",
       "modified": "4 Aug 2014",
       "category": "sunset",
       "image": "./assets/drive/blue/TerraceView.jpg",
-      "caption": "Sweeping ocean and mountain vista across Dulangan Bay looking toward Verde Island Passage."
+      "caption": "Sweeping east sunrise ocean and mountain vista across Dulangan Bay looking toward Verde Island Passage."
     },
     {
       "id": "view-beach-walkout",
@@ -88,36 +118,6 @@
       "category": "beach",
       "image": "./assets/drive/green/BeachGate.jpg",
       "caption": "Secured private gate stepping directly onto Dulangan Beach with coral reef waters steps away."
-    },
-    {
-      "id": "view-garage",
-      "title": "Enclosed 1-Car Garage & Off-Road Motorcycle Parking",
-      "fileName": "Garage.jpg",
-      "size": "30 KB",
-      "modified": "3 Aug 2014",
-      "category": "grounds",
-      "image": "./assets/drive/blue/Garage.jpg",
-      "caption": "Private covered garage accommodating 1 medium car plus off-road space for 5 motorcycles."
-    },
-    {
-      "id": "view-road-access",
-      "title": "Dulangan Road Gate & Exterior Pathway",
-      "fileName": "RoadFront.jpg",
-      "size": "101 KB",
-      "modified": "26 Jul 2014",
-      "category": "grounds",
-      "image": "./assets/drive/green/RoadFront.jpg",
-      "caption": "Concrete road access on 164 Dulangan Road with dedicated exterior steps leading down to the apartments and beach."
-    },
-    {
-      "id": "view-blue-front",
-      "title": "Front Building Facade & Mature Tropical Palms",
-      "fileName": "front.jpg",
-      "size": "117 KB",
-      "modified": "30 Jul 2014",
-      "category": "grounds",
-      "image": "./assets/drive/red/front.jpg",
-      "caption": "Private gated walkways and coastal garden landscaping framing the apartment entrances."
     }
   ],
   "floorPlans": [
@@ -383,11 +383,11 @@
           "id": "blue-0B6jVGKAWE-iPc1h5RDNBNlNCYlk",
           "src": "./assets/drive/blue/TerraceView.jpg",
           "fileName": "TerraceView.jpg",
-          "title": "The Blue Apartment — Panoramic Ocean & Bay View",
+          "title": "The Blue Apartment — East Sunrise View",
           "category": "Terrace & Beach",
           "size": "79 KB",
           "modified": "4 Aug 2014",
-          "caption": "Direct coastal outlook over Dulangan Bay captured from The Blue Apartment."
+          "caption": "East-facing sunrise view across Dulangan Bay captured from The Blue Apartment."
         },
         {
           "id": "blue-0B6jVGKAWE-iPdV9Md0RHMUlETkE",
@@ -537,9 +537,8 @@
         "./assets/drive/red/beach2.jpg",
         "./assets/drive/red/beach3.jpg",
         "./assets/drive/red/RedApt-InternalStairs-Med.jpg",
-        "./assets/drive/red/front.jpg",
+        "./assets/aistudio/AldanmarAI-image_b5fe7499.jpg",
         "./assets/drive/red/Inclusions.jpg",
-        "./assets/drive/red/BuildingViewFromBeach-2010.jpg",
         "./assets/drive/floorplans/AldanmarFloorPlan-1stFloor.png",
         "./assets/drive/floorplans/AldanmarFloorPlan-2ndFloor.png",
         "./assets/drive/floorplans/AldanmarPlan-1stFloor.png",
@@ -738,13 +737,13 @@
           "caption": "Internal staircase connecting the living floor to the bedroom & terrace level."
         },
         {
-          "id": "red-0B6jVGKAWE-iPajNxb3FFai1ITkE",
-          "src": "./assets/drive/red/front.jpg",
-          "fileName": "front.jpg",
-          "title": "The Red Apartment — Building Exterior & Frontage",
+          "id": "red-0B6jVGKAWE-iPcElwZDlfckllLVU",
+          "src": "./assets/aistudio/AldanmarAI-image_b5fe7499.jpg",
+          "fileName": "AldanmarAI-image_b5fe7499.jpg",
+          "title": "Casa Santana — Multi-Level Facade from Dulangan Beach",
           "category": "Exterior & Access",
-          "size": "117 KB",
-          "modified": "30 Jul 2014",
+          "size": "3.3 MB",
+          "modified": "Beachfront Elevation",
           "caption": "Exterior structural elevation of Aldanmar Apartments at 164 Dulangan Road."
         },
         {
@@ -756,16 +755,6 @@
           "size": "20 KB",
           "modified": "30 Jul 2014",
           "caption": "Archive summary of fixtures, appliances, and furnishings included with The Red Apartment."
-        },
-        {
-          "id": "red-0B6jVGKAWE-iPcElwZDlfckllLVU",
-          "src": "./assets/drive/red/BuildingViewFromBeach-2010.jpg",
-          "fileName": "BuildingViewFromBeach-2010.jpg",
-          "title": "Casa Santana — Multi-Level Facade from Dulangan Beach",
-          "category": "Exterior & Access",
-          "size": "43 KB",
-          "modified": "1 Feb 2014",
-          "caption": "Exterior structural elevation of Aldanmar Apartments at 164 Dulangan Road."
         },
         {
           "id": "red-fp-floorplan-1VvqH_xu_Ji0Nz1miNFzEPUU5orocKGnb",

@@ -90,7 +90,7 @@ export default function App() {
   const [submittedInfo, setSubmittedInfo] = useState<{ relayed: boolean; mailto: string } | null>(null);
   const [copiedShareUrl, setCopiedShareUrl] = useState(false);
 
-  const CANONICAL_SHARE_IMAGE = 'https://deanwestbury.com/assets/aistudio/ForSaleByOwnerIcon_3ec8a888.jpg';
+  const CANONICAL_SHARE_IMAGE = 'https://deanwestbury.com/assets/aistudio/AldanmarFullView_7dc3f492.jpg';
 
   const updateMetaTags = (page: string) => {
     let pageTitle = 'Beachfront Triplex Apartments for Sale in Puerto Galera PH';
@@ -104,14 +104,14 @@ export default function App() {
         else pageTitle = apt.name + ' — ' + apt.tagline + ' | ' + (siteData.propertyName || 'Aldanmar Apartments');
         if (apt.seoMeta && apt.seoMeta.description) pageDesc = apt.seoMeta.description;
         else pageDesc = apt.description;
-        if (apt.seoMeta && apt.seoMeta.ogImage && !apt.seoMeta.ogImage.includes('ForSaleByOwnerIcon')) {
+        if (apt.seoMeta && apt.seoMeta.ogImage && !apt.seoMeta.ogImage.includes('ForSaleByOwnerIcon') && !apt.seoMeta.ogImage.includes('ArielView_8b4b72ec')) {
           ogImg = apt.seoMeta.ogImage.startsWith('http') ? apt.seoMeta.ogImage : ('https://deanwestbury.com/' + apt.seoMeta.ogImage.replace(/^\.\//, ''));
         }
       }
     } else if (siteData.homeSeoMeta && siteData.homeSeoMeta.title) {
       pageTitle = siteData.homeSeoMeta.title;
       if (siteData.homeSeoMeta.description) pageDesc = siteData.homeSeoMeta.description;
-      if (siteData.homeSeoMeta.ogImage && !siteData.homeSeoMeta.ogImage.includes('ForSaleByOwnerIcon')) {
+      if (siteData.homeSeoMeta.ogImage && !siteData.homeSeoMeta.ogImage.includes('ForSaleByOwnerIcon') && !siteData.homeSeoMeta.ogImage.includes('ArielView_8b4b72ec')) {
         ogImg = siteData.homeSeoMeta.ogImage.startsWith('http') ? siteData.homeSeoMeta.ogImage : ('https://deanwestbury.com/' + siteData.homeSeoMeta.ogImage.replace(/^\.\//, ''));
       }
     }
@@ -141,6 +141,10 @@ export default function App() {
       }
       el.setAttribute('content', val);
     };
+    const isAerialHero = ogImg === CANONICAL_SHARE_IMAGE;
+    const imgAlt = isAerialHero
+      ? ('Aerial full view of ' + (siteData.propertyName || 'Aldanmar Apartments') + ' (' + (siteData.akaName || 'Casa Santana') + ') solar-powered beachfront triplex on Dulangan Beach, Puerto Galera')
+      : pageTitle;
     setMeta('name', 'description', pageDesc);
     setMeta('property', 'og:title', pageTitle);
     setMeta('property', 'og:description', pageDesc);
@@ -148,11 +152,15 @@ export default function App() {
     setMeta('property', 'og:image', ogImg);
     setMeta('property', 'og:image:secure_url', ogImg);
     setMeta('property', 'og:image:type', 'image/jpeg');
-    setMeta('property', 'og:image:alt', pageTitle);
+    setMeta('property', 'og:image:alt', imgAlt);
+    if (isAerialHero) {
+      setMeta('property', 'og:image:width', '2400');
+      setMeta('property', 'og:image:height', '1792');
+    }
     setMeta('name', 'twitter:title', pageTitle);
     setMeta('name', 'twitter:description', pageDesc);
     setMeta('name', 'twitter:image', ogImg);
-    setMeta('name', 'twitter:image:alt', pageTitle);
+    setMeta('name', 'twitter:image:alt', imgAlt);
 
     try {
       let jsonLdEl = document.getElementById('seo-jsonld') as HTMLScriptElement | null;
@@ -500,28 +508,27 @@ export default function App() {
                   </div>
 
                   <div className="lg:col-span-5">
-                    <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-100 shadow-xl dark:border-neutral-800 dark:bg-neutral-900">
+                    <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-900 shadow-xl dark:border-neutral-800">
                       <div
-                        className="relative aspect-square w-full bg-neutral-800 cursor-pointer"
+                        className="relative aspect-3/2 w-full bg-neutral-900 cursor-pointer overflow-hidden"
                         onClick={() => setLightboxImg({
-                          src: externalViews[0]?.image || './assets/aistudio/ForSaleByOwnerIcon_3ec8a888.jpg',
-                          title: 'Aldanmar Apartments (Casa Santana)',
-                          subtitle: 'Dulangan Beachfront Triplex',
+                          src: externalViews[0]?.image || './assets/aistudio/AldanmarFullView_7dc3f492.jpg',
+                          title: externalViews[0]?.title || 'Aldanmar Apartments (Casa Santana) — Full Aerial Beachfront View',
+                          subtitle: externalViews[0]?.caption || 'Dulangan Beachfront Triplex',
                         })}
                       >
                         <img
-                          src={externalViews[0]?.image || './assets/aistudio/ForSaleByOwnerIcon_3ec8a888.jpg'}
+                          src={externalViews[0]?.image || './assets/aistudio/AldanmarFullView_7dc3f492.jpg'}
                           alt={siteData.propertyName}
-                          className="h-full w-full object-cover"
+                          className="h-full w-full object-cover object-bottom"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-                        <div className="absolute bottom-4 left-4 right-4 text-white">
-                          <span className="rounded bg-black/60 px-2 py-0.5 font-mono text-[10px] tracking-wider uppercase backdrop-blur-xs">
-                            Dulangan Beachfront
-                          </span>
-                          <h3 className="mt-1 text-lg font-bold">Casa Santana Villa Triplex</h3>
-                          <p className="text-xs text-neutral-200">164 Dulangan Road, Puerto Galera, Philippines · 3 Self-Contained Units</p>
-                        </div>
+                      </div>
+                      <div className="border-t border-neutral-800 bg-neutral-950 p-4 text-white">
+                        <span className="rounded bg-white/10 px-2 py-0.5 font-mono text-[10px] tracking-wider uppercase text-sky-300">
+                          Dulangan Beachfront
+                        </span>
+                        <h3 className="mt-1.5 text-lg font-bold">Casa Santana Villa Triplex</h3>
+                        <p className="text-xs text-neutral-300">164 Dulangan Road, Puerto Galera, Philippines · 3 Self-Contained Units</p>
                       </div>
                     </div>
                   </div>
@@ -566,31 +573,40 @@ export default function App() {
 
                 {/* Grid */}
                 <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                  {filteredViews.map((item: any, idx: number) => (
-                    <figure
-                      key={item.id || idx}
-                      onClick={() => setLightboxImg({
-                        src: item.image,
-                        title: item.title,
-                        subtitle: item.caption,
-                      })}
-                      className="group flex flex-col cursor-pointer overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-xs transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-neutral-800 dark:bg-neutral-900"
-                    >
-                      <div className="relative aspect-16/10 w-full overflow-hidden bg-neutral-800">
-                        <img src={item.image} alt={item.title} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
-                        <div className="absolute top-3 left-3 rounded bg-blue-600/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">{item.category}</div>
-                        <div className="absolute top-3 right-3 rounded-full bg-black/60 p-1.5 text-white opacity-0 transition-opacity group-hover:opacity-100">
-                          <Maximize2 className="h-4 w-4" />
+                  {filteredViews.map((item: any, idx: number) => {
+                    const isTallWaterView = item.id === 'view-water-approach' || (item.image && item.image.includes('ViewFromWater_9389de11'));
+                    const isHeroAerialView = item.id === 'view-hero' || (item.image && item.image.includes('AldanmarFullView'));
+                    return (
+                      <figure
+                        key={item.id || idx}
+                        onClick={() => setLightboxImg({
+                          src: item.image,
+                          title: item.title,
+                          subtitle: item.caption,
+                        })}
+                        className={'group flex flex-col cursor-pointer overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-xs transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-neutral-800 dark:bg-neutral-900 ' + (isTallWaterView ? 'sm:row-span-2 h-full' : '')}
+                      >
+                        <div className={'relative w-full overflow-hidden ' + (isTallWaterView ? 'aspect-3/4 sm:aspect-auto sm:flex-1 bg-neutral-950 flex items-center justify-center' : 'aspect-16/10 bg-neutral-800')}>
+                          <img
+                            src={item.image}
+                            alt={item.title}
+                            className={'h-full w-full transition-transform duration-500 group-hover:scale-105 ' + (isTallWaterView ? 'object-contain' : (isHeroAerialView ? 'object-cover object-bottom' : 'object-cover'))}
+                            loading="lazy"
+                          />
+                          <div className="absolute top-3 left-3 rounded bg-blue-600/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">{item.category}</div>
+                          <div className="absolute top-3 right-3 rounded-full bg-black/60 p-1.5 text-white opacity-0 transition-opacity group-hover:opacity-100">
+                            <Maximize2 className="h-4 w-4" />
+                          </div>
                         </div>
-                      </div>
-                      <figcaption className="flex flex-1 flex-col justify-between p-4">
-                        <div>
-                          <h3 className="text-sm font-bold text-neutral-900 dark:text-white leading-tight">{item.title}</h3>
-                          <p className="mt-1 line-clamp-2 text-xs text-neutral-600 dark:text-neutral-400">{item.caption}</p>
-                        </div>
-                      </figcaption>
-                    </figure>
-                  ))}
+                        <figcaption className="flex shrink-0 flex-1 flex-col justify-between p-4 sm:flex-none">
+                          <div>
+                            <h3 className="text-sm font-bold text-neutral-900 dark:text-white leading-tight">{item.title}</h3>
+                            <p className="mt-1 line-clamp-2 text-xs text-neutral-600 dark:text-neutral-400">{item.caption}</p>
+                          </div>
+                        </figcaption>
+                      </figure>
+                    );
+                  })}
                 </div>
               </div>
             </section>
