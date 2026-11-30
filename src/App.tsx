@@ -90,7 +90,8 @@ export default function App() {
   const [submittedInfo, setSubmittedInfo] = useState<{ relayed: boolean; mailto: string } | null>(null);
   const [copiedShareUrl, setCopiedShareUrl] = useState(false);
 
-  const CANONICAL_SHARE_IMAGE = 'https://deanwestbury.com/assets/aistudio/AldanmarFullView_7dc3f492.jpg';
+  const CANONICAL_SHARE_IMAGE = 'https://deanwestbury.com/assets/aistudio/AldanmarFullView_og.jpg';
+  const HERO_FULLRES_IMAGE = 'https://deanwestbury.com/assets/aistudio/AldanmarFullView_7dc3f492.jpg';
 
   const updateMetaTags = (page: string) => {
     let pageTitle = 'Beachfront Triplex Apartments for Sale in Puerto Galera PH';
@@ -104,14 +105,14 @@ export default function App() {
         else pageTitle = apt.name + ' — ' + apt.tagline + ' | ' + (siteData.propertyName || 'Aldanmar Apartments');
         if (apt.seoMeta && apt.seoMeta.description) pageDesc = apt.seoMeta.description;
         else pageDesc = apt.description;
-        if (apt.seoMeta && apt.seoMeta.ogImage && !apt.seoMeta.ogImage.includes('ForSaleByOwnerIcon') && !apt.seoMeta.ogImage.includes('ArielView_8b4b72ec')) {
+        if (apt.seoMeta && apt.seoMeta.ogImage && !apt.seoMeta.ogImage.includes('ForSaleByOwnerIcon') && !apt.seoMeta.ogImage.includes('ArielView_8b4b72ec') && !apt.seoMeta.ogImage.includes('AldanmarFullView_7dc3f492')) {
           ogImg = apt.seoMeta.ogImage.startsWith('http') ? apt.seoMeta.ogImage : ('https://deanwestbury.com/' + apt.seoMeta.ogImage.replace(/^\.\//, ''));
         }
       }
     } else if (siteData.homeSeoMeta && siteData.homeSeoMeta.title) {
       pageTitle = siteData.homeSeoMeta.title;
       if (siteData.homeSeoMeta.description) pageDesc = siteData.homeSeoMeta.description;
-      if (siteData.homeSeoMeta.ogImage && !siteData.homeSeoMeta.ogImage.includes('ForSaleByOwnerIcon') && !siteData.homeSeoMeta.ogImage.includes('ArielView_8b4b72ec')) {
+      if (siteData.homeSeoMeta.ogImage && !siteData.homeSeoMeta.ogImage.includes('ForSaleByOwnerIcon') && !siteData.homeSeoMeta.ogImage.includes('ArielView_8b4b72ec') && !siteData.homeSeoMeta.ogImage.includes('AldanmarFullView_7dc3f492')) {
         ogImg = siteData.homeSeoMeta.ogImage.startsWith('http') ? siteData.homeSeoMeta.ogImage : ('https://deanwestbury.com/' + siteData.homeSeoMeta.ogImage.replace(/^\.\//, ''));
       }
     }
@@ -154,8 +155,8 @@ export default function App() {
     setMeta('property', 'og:image:type', 'image/jpeg');
     setMeta('property', 'og:image:alt', imgAlt);
     if (isAerialHero) {
-      setMeta('property', 'og:image:width', '2400');
-      setMeta('property', 'og:image:height', '1792');
+      setMeta('property', 'og:image:width', '1200');
+      setMeta('property', 'og:image:height', '896');
     }
     setMeta('name', 'twitter:title', pageTitle);
     setMeta('name', 'twitter:description', pageDesc);
@@ -174,7 +175,7 @@ export default function App() {
       const floorSizes: Record<string, number> = { home: 210, blue: 90, red: 92, green: 114 };
       const toAbs = (p: string) => (!p ? '' : p.startsWith('http') ? p : ('https://deanwestbury.com/' + p.replace(/^\.\//, '')));
       const imgList = Array.from(new Set((page === 'home'
-        ? [CANONICAL_SHARE_IMAGE, ...(siteData.externalViews || []).slice(0, 6).map((v: any) => toAbs(v.image)), ...(siteData.floorPlans || []).slice(0, 2).map((fp: any) => toAbs(fp.src))]
+        ? [HERO_FULLRES_IMAGE, ...(siteData.externalViews || []).slice(0, 6).map((v: any) => toAbs(v.image)), ...(siteData.floorPlans || []).slice(0, 2).map((fp: any) => toAbs(fp.src))]
         : [ogImg, ...((aptObj?.galleryItems || []).slice(0, 6).map((it: any) => toAbs(it.src)))]).filter(Boolean)));
       const addr = {
         '@type': 'PostalAddress',
