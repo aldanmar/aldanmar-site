@@ -1,4 +1,4 @@
-# robots.txt for Aldanmar Apartments (Casa Santana) — https://deanwestbury.com/
+# robots.txt for Aldanmar Apartments (Casa Santana) — https://deanwestbury.com
 # Allows all search engine crawlers across all pages, images, and assets.
 
 User-agent: *
@@ -12,7 +12,7 @@ Allow: /sitemap.xml
 Allow: /llms.txt
 
 # Indexed Pages:
-# - Home / Triplex Overview: https://deanwestbury.com/
+# - Home / Triplex Overview: https://deanwestbury.com
 # - The Blue Apartment: https://deanwestbury.com/?unit=blue
 # - The Red Apartment: https://deanwestbury.com/?unit=red
 # - The Green Apartment: https://deanwestbury.com/?unit=green

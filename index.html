@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Beachfront Triplex Apartments for Sale in Puerto Galera PH</title>
     <meta name="description" content="Casa Santana is a 210 sqm beachfront residential triplex for sale on Dulangan Beach, Puerto Galera Philippines, featuring three self-contained apartments." />
-    <link rel="canonical" href="https://deanwestbury.com/" />
-    <meta property="og:url" content="https://deanwestbury.com/" />
+    <link rel="canonical" href="https://deanwestbury.com" />
+    <meta property="og:url" content="https://deanwestbury.com" />
     <meta property="og:title" content="Beachfront Triplex Apartments for Sale in Puerto Galera PH" />
     <meta property="og:description" content="Casa Santana is a 210 sqm beachfront residential triplex for sale on Dulangan Beach, Puerto Galera Philippines, featuring three self-contained apartments." />
     <meta property="og:type" content="website" />
@@ -44,9 +44,9 @@
           }
           var isValidUnit = unit === 'blue' || unit === 'red' || unit === 'green';
           var base = window.location.hostname.indexOf('deanwestbury.com') !== -1
-            ? 'https://deanwestbury.com/'
-            : (window.location.origin + window.location.pathname.replace(/index\.html$/, ''));
-          var canonicalHref = isValidUnit ? base + '?unit=' + unit : base;
+            ? 'https://deanwestbury.com'
+            : (window.location.origin + window.location.pathname.replace(/index\.html$/, '').replace(/\/$/, ''));
+          var canonicalHref = isValidUnit ? base + '/?unit=' + unit : base;
           var link = document.querySelector('link[rel="canonical"]');
           if (!link) {
             link = document.createElement('link');
@@ -73,7 +73,7 @@
         "@type": "RealEstateListing",
         "name": "Beachfront Triplex Apartments for Sale in Puerto Galera PH",
         "description": "Casa Santana is a 210 sqm beachfront residential triplex for sale on Dulangan Beach, Puerto Galera Philippines, featuring three self-contained apartments.",
-        "url": "https://deanwestbury.com/",
+        "url": "https://deanwestbury.com",
         "datePosted": "2026-01-01",
         "image": [
           "https://deanwestbury.com/assets/aistudio/AldanmarFullView_7dc3f492.jpg",
@@ -90,7 +90,7 @@
           "price": "15000000",
           "priceCurrency": "PHP",
           "availability": "https://schema.org/InStock",
-          "url": "https://deanwestbury.com/",
+          "url": "https://deanwestbury.com",
           "seller": {
             "@type": "Person",
             "name": "Aldanmar Apartments Direct Owner",
@@ -101,7 +101,7 @@
           "@type": "ApartmentComplex",
           "name": "Aldanmar Apartments (Casa Santana)",
           "description": "A rare coastal real estate opportunity featuring three fully furnished, self-contained apartments (Red, Green, and Blue) directly on Dulangan Beach. Turnkey rental revenue, separate private entrances, panoramic ocean views, and direct road access along 164 Dulangan Road.",
-          "url": "https://deanwestbury.com/",
+          "url": "https://deanwestbury.com",
           "floorSize": {
             "@type": "QuantitativeValue",
             "value": 210,

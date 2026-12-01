@@ -118,10 +118,10 @@ export default function App() {
     }
 
     const canonicalUrl = (() => {
-      const q = page === 'home' ? '' : ('?unit=' + page);
-      if (typeof window === 'undefined') return 'https://deanwestbury.com/' + q;
-      if (window.location.hostname.includes('deanwestbury.com')) return 'https://deanwestbury.com/' + q;
-      return window.location.origin + window.location.pathname.replace(/index\.html$/, '') + q;
+      const q = page === 'home' ? '' : ('/?unit=' + page);
+      if (typeof window === 'undefined') return 'https://deanwestbury.com' + q;
+      if (window.location.hostname.includes('deanwestbury.com')) return 'https://deanwestbury.com' + q;
+      return window.location.origin + window.location.pathname.replace(/index\.html$/, '').replace(/\/$/, '') + q;
     })();
 
     document.title = pageTitle;
@@ -338,7 +338,7 @@ export default function App() {
     ? (siteData.homeSeoMeta?.description || 'Casa Santana is a 210 sqm beachfront residential triplex for sale on Dulangan Beach, Puerto Galera Philippines, featuring three self-contained apartments.')
     : (activeApartment?.seoMeta?.description || activeApartment?.description || '');
   const activeShareUrl = typeof window !== 'undefined'
-    ? ((window.location.hostname.includes('deanwestbury.com') ? 'https://deanwestbury.com/' : (window.location.origin + window.location.pathname.replace(/index\.html$/, ''))) + (currentPage === 'home' ? '' : ('?unit=' + currentPage)))
+    ? ((window.location.hostname.includes('deanwestbury.com') ? 'https://deanwestbury.com' : (window.location.origin + window.location.pathname.replace(/index\.html$/, '').replace(/\/$/, ''))) + (currentPage === 'home' ? '' : ('/?unit=' + currentPage)))
     : '';
 
   const renderShareBar = (label: string, alignBetween?: boolean) => {
