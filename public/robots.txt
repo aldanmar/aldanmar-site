@@ -7,6 +7,7 @@ Allow: /
 Allow: /?unit=blue
 Allow: /?unit=red
 Allow: /?unit=green
+Allow: /?page=compliance
 Allow: /assets/
 Allow: /sitemap.xml
 Allow: /llms.txt
@@ -16,5 +17,6 @@ Allow: /llms.txt
 # - The Blue Apartment: https://deanwestbury.com/?unit=blue
 # - The Red Apartment: https://deanwestbury.com/?unit=red
 # - The Green Apartment: https://deanwestbury.com/?unit=green
+# - Property Compliance & Regulatory Dossier: https://deanwestbury.com/?page=compliance
 
 Sitemap: https://deanwestbury.com/sitemap.xml

@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://deanwestbury.com</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -89,7 +89,7 @@
   </url>
   <url>
     <loc>https://deanwestbury.com/?unit=blue</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -220,7 +220,7 @@
   </url>
   <url>
     <loc>https://deanwestbury.com/?unit=red</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -356,7 +356,7 @@
   </url>
   <url>
     <loc>https://deanwestbury.com/?unit=green</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -503,6 +503,72 @@
       <image:loc>https://deanwestbury.com/assets/drive/floorplans/AldanmarPlan-CompleteBuilding.png</image:loc>
       <image:title>Complete 3-Story 3D Cutaway Model — Aldanmar Apartments</image:title>
       <image:caption>Full 3D isometric cutaway showing all three apartment levels, external stairs, internal stairs, Dulangan Beach access, and upper car garage.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://deanwestbury.com/?page=compliance</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://deanwestbury.com/assets/aistudio/TitleFront-Edit_e4391f6c.png</image:loc>
+      <image:title>Original Certificate of Title (Front) — OCT No. 064-2017000092</image:title>
+      <image:caption>Residential Free Patent title under R.A. 10023 &amp; P.D. 1529 covering Lot 10026-C (309 sq.m.), Dulangan, Puerto Galera.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://deanwestbury.com/assets/aistudio/TitleBack-Edit_745c2e55.png</image:loc>
+      <image:title>Original Certificate of Title (Reverse) — Technical Description</image:title>
+      <image:caption>Technical metes-and-bounds bearings and pre-delineated 20.00-meter Salvage Zone.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://deanwestbury.com/assets/aistudio/LandClassification1_0725a516.png</image:loc>
+      <image:title>Land Classification &amp; Shoreline Setback Summary (Page 1)</image:title>
+      <image:caption>DENR A&amp;D Urban/Residential classification, CLUP zoning, and P.D. 1067 Art. 51 / DAO 2021-07 3m shoreline easement analysis.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://deanwestbury.com/assets/aistudio/LandClassification2_304e5ed5.png</image:loc>
+      <image:title>Technical Boundaries &amp; Official GIS Portals (Page 2)</image:title>
+      <image:caption>Boundary coordinates and official NAMRIA, DENR-MGB, PPDO, CENRO/PENRO, and MPDO verification directory.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://deanwestbury.com/assets/aistudio/LandTaxDeclaration_44473e77.jpg</image:loc>
+      <image:title>Tax Declaration of Real Property — TD No. 2015-110095-01094</image:title>
+      <image:caption>Provincial Assessor Residential classification under R.A. 7160 Secs. 202–218 &amp; Ord. No. 35-2014.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://deanwestbury.com/assets/aistudio/CertificateOfOccupancy2015_e277d482.jpg</image:loc>
+      <image:title>Certificate of Occupancy No. 000011</image:title>
+      <image:caption>Issued Jan 20, 2015 under P.D. 1096 Chapter 3 Section 309.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://deanwestbury.com/assets/aistudio/BuildingPermit1_ddcec454.jpg</image:loc>
+      <image:title>Building Permit No. 04-06-065 (Page 1)</image:title>
+      <image:caption>Issued Jun 18, 2004 under P.D. 1096 and Municipal Res. No. 243-99.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://deanwestbury.com/assets/aistudio/BuildingPermit2_af9332f6.jpg</image:loc>
+      <image:title>Building Permit No. 04-06-065 (Page 2)</image:title>
+      <image:caption>3-storey split-type construction schedule, ₱15,591.55 fees, and registered engineer certifications.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://deanwestbury.com/assets/aistudio/ElectricalPermit1_3b23c111.jpg</image:loc>
+      <image:title>Electrical Permit No. 04-06-00498 (Page 1)</image:title>
+      <image:caption>Load schedule sealed by PEE Dante G. Tolentino under R.A. 7920 &amp; PEC.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://deanwestbury.com/assets/aistudio/ElectricalPermit2_df99305d.jpg</image:loc>
+      <image:title>Electrical Permit No. 04-06-00498 (Page 2)</image:title>
+      <image:caption>Fee assessment (O.R. 0732829) and Municipal Building Official / Mayor approval.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://deanwestbury.com/assets/aistudio/SanitaryPermit1_a9112fb0.jpg</image:loc>
+      <image:title>Sanitary / Plumbing Permit No. 04-06-00478 (Page 1)</image:title>
+      <image:caption>25 plumbing fixtures and Septic Vault/Imhoff Tank under R.A. 1378 &amp; P.D. 856.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://deanwestbury.com/assets/aistudio/SanitaryPermit2_f688bd65.jpg</image:loc>
+      <image:title>Sanitary / Plumbing Permit No. 04-06-00478 (Page 2)</image:title>
+      <image:caption>Plumbing fee receipt (O.R. 0732828) and Barangay/Zoning/Fire clearances.</image:caption>
     </image:image>
   </url>
 </urlset>

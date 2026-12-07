@@ -42,15 +42,22 @@
         try {
           var params = new URLSearchParams(window.location.search);
           var unit = (params.get('unit') || '').toLowerCase();
-          if (!unit && window.location.hash) {
-            var h = window.location.hash.toLowerCase().replace(/^#\/?/, '');
-            if (h === 'blue' || h === 'red' || h === 'green') unit = h;
+          var pageParam = (params.get('page') || '').toLowerCase();
+          var hashRaw = window.location.hash ? window.location.hash.toLowerCase().replace(/^#\/?/, '') : '';
+          var targetPage = '';
+          if (pageParam === 'compliance' || unit === 'compliance' || hashRaw === 'compliance') {
+            targetPage = 'compliance';
+          } else if (unit === 'blue' || unit === 'red' || unit === 'green') {
+            targetPage = unit;
+          } else if (hashRaw === 'blue' || hashRaw === 'red' || hashRaw === 'green') {
+            targetPage = hashRaw;
           }
-          var isValidUnit = unit === 'blue' || unit === 'red' || unit === 'green';
           var base = window.location.hostname.indexOf('deanwestbury.com') !== -1
             ? 'https://deanwestbury.com'
             : (window.location.origin + window.location.pathname.replace(/index\.html$/, '').replace(/\/$/, ''));
-          var canonicalHref = isValidUnit ? base + '/?unit=' + unit : base;
+          var canonicalHref = targetPage === 'compliance'
+            ? (base + '/?page=compliance')
+            : (targetPage ? (base + '/?unit=' + targetPage) : base);
           var link = document.querySelector('link[rel="canonical"]');
           if (!link) {
             link = document.createElement('link');
@@ -58,12 +65,14 @@
             document.head.appendChild(link);
           }
           link.setAttribute('href', canonicalHref);
-          if (unit === 'blue') {
+          if (targetPage === 'blue') {
             document.title = 'The Blue Apartment — 2-Bedroom Owner Suite with 6KW Solar | Aldanmar Apartments';
-          } else if (unit === 'red') {
+          } else if (targetPage === 'red') {
             document.title = 'The Red Apartment — Sunrise Balcony Suite with Inverter AC | Aldanmar Apartments';
-          } else if (unit === 'green') {
+          } else if (targetPage === 'green') {
             document.title = 'The Green Apartment — Garden Coastal Suite with Private Entrance | Aldanmar Apartments';
+          } else if (targetPage === 'compliance') {
+            document.title = 'Property Compliance & Regulatory Dossier — Land Title, Permits & Taxation | Aldanmar Apartments';
           }
         } catch (e) {}
       })();

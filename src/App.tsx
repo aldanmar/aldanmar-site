@@ -24,8 +24,10 @@ import {
   Compass,
   Mountain,
   Navigation,
+  ShieldCheck,
 } from 'lucide-react';
 import siteData from './siteConfig.json';
+import CompliancePage from './CompliancePage';
 
 function captureLandingTracking() {
   if (typeof window === 'undefined') return;
@@ -81,7 +83,7 @@ function getLandingTracking() {
 }
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<'home' | 'blue' | 'red' | 'green'>('home');
+  const [currentPage, setCurrentPage] = useState<'home' | 'blue' | 'red' | 'green' | 'compliance'>('home');
   const [viewsCategory, setViewsCategory] = useState<'all' | 'exterior' | 'sunset' | 'beach' | 'grounds'>('all');
   const [aptCategory, setAptCategory] = useState<string>('All');
   const [lightboxImg, setLightboxImg] = useState<{ src: string; title: string; subtitle?: string; meta?: string } | null>(null);
@@ -98,7 +100,10 @@ export default function App() {
     let pageDesc = 'Casa Santana is a 210 sqm beachfront residential triplex for sale on Dulangan Beach, Puerto Galera Philippines, featuring three self-contained apartments.';
     let ogImg = CANONICAL_SHARE_IMAGE;
 
-    if (page !== 'home') {
+    if (page === 'compliance') {
+      pageTitle = 'Property Compliance & Regulatory Dossier — Land Title, Permits & Taxation | ' + (siteData.propertyName || 'Aldanmar Apartments');
+      pageDesc = 'Verified land title (OCT No. 064-2017000092 under R.A. 10023 & P.D. 1529), DENR A&D shoreline setback summary (P.D. 1067 Art. 51 & DAO 2021-07), Tax Declaration, and Building, Occupancy, Electrical, and Sanitary permits for Aldanmar Apartments.';
+    } else if (page !== 'home') {
       const apt = (siteData.apartments || []).find((a: any) => a.id === page);
       if (apt) {
         if (apt.seoMeta && apt.seoMeta.title) pageTitle = apt.seoMeta.title;
@@ -118,7 +123,7 @@ export default function App() {
     }
 
     const canonicalUrl = (() => {
-      const q = page === 'home' ? '' : ('/?unit=' + page);
+      const q = page === 'home' ? '' : (page === 'compliance' ? '/?page=compliance' : ('/?unit=' + page));
       if (typeof window === 'undefined') return 'https://deanwestbury.com' + q;
       if (window.location.hostname.includes('deanwestbury.com')) return 'https://deanwestbury.com' + q;
       return window.location.origin + window.location.pathname.replace(/index\.html$/, '').replace(/\/$/, '') + q;
@@ -221,9 +226,12 @@ export default function App() {
   useEffect(() => {
     const handleRoute = () => {
       const h = window.location.hash.toLowerCase().replace(/^#\/?/, '');
-      const unitParam = new URLSearchParams(window.location.search).get('unit')?.toLowerCase() || '';
+      const params = new URLSearchParams(window.location.search);
+      const unitParam = params.get('unit')?.toLowerCase() || '';
+      const pageParam = params.get('page')?.toLowerCase() || '';
       let target = 'home';
-      if (h === 'blue' || (!h && unitParam === 'blue')) target = 'blue';
+      if (h === 'compliance' || pageParam === 'compliance' || unitParam === 'compliance') target = 'compliance';
+      else if (h === 'blue' || (!h && unitParam === 'blue')) target = 'blue';
       else if (h === 'red' || (!h && unitParam === 'red')) target = 'red';
       else if (h === 'green' || (!h && unitParam === 'green')) target = 'green';
       setCurrentPage(target as any);
@@ -239,14 +247,14 @@ export default function App() {
     };
   }, []);
 
-  const navigateTo = (page: 'home' | 'blue' | 'red' | 'green') => {
+  const navigateTo = (page: 'home' | 'blue' | 'red' | 'green' | 'compliance') => {
     setCurrentPage(page);
     setAptCategory('All');
     updateMetaTags(page);
     const cleanPath = window.location.pathname.endsWith('/index.html')
       ? window.location.pathname.replace(/index\.html$/, '')
       : window.location.pathname;
-    const targetUrl = page === 'home' ? cleanPath : (cleanPath + '?unit=' + page);
+    const targetUrl = page === 'home' ? cleanPath : (page === 'compliance' ? (cleanPath + '?page=compliance') : (cleanPath + '?unit=' + page));
     window.history.pushState({ page }, '', targetUrl);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -333,12 +341,16 @@ export default function App() {
 
   const activeShareTitle = currentPage === 'home'
     ? (siteData.homeSeoMeta?.title || 'Beachfront Triplex Apartments for Sale in Puerto Galera PH')
-    : (activeApartment?.seoMeta?.title || (activeApartment?.name + ' | ' + (siteData.propertyName || 'Aldanmar Apartments')));
+    : currentPage === 'compliance'
+      ? ('Property Compliance & Regulatory Dossier — Land Title, Permits & Taxation | ' + (siteData.propertyName || 'Aldanmar Apartments'))
+      : (activeApartment?.seoMeta?.title || (activeApartment?.name + ' | ' + (siteData.propertyName || 'Aldanmar Apartments')));
   const activeShareDesc = currentPage === 'home'
     ? (siteData.homeSeoMeta?.description || 'Casa Santana is a 210 sqm beachfront residential triplex for sale on Dulangan Beach, Puerto Galera Philippines, featuring three self-contained apartments.')
-    : (activeApartment?.seoMeta?.description || activeApartment?.description || '');
+    : currentPage === 'compliance'
+      ? 'Verified land title (OCT No. 064-2017000092 under R.A. 10023 & P.D. 1529), DENR A&D shoreline setback summary, Tax Declaration, and Building, Occupancy, Electrical, and Sanitary permits.'
+      : (activeApartment?.seoMeta?.description || activeApartment?.description || '');
   const activeShareUrl = typeof window !== 'undefined'
-    ? ((window.location.hostname.includes('deanwestbury.com') ? 'https://deanwestbury.com' : (window.location.origin + window.location.pathname.replace(/index\.html$/, '').replace(/\/$/, ''))) + (currentPage === 'home' ? '' : ('/?unit=' + currentPage)))
+    ? ((window.location.hostname.includes('deanwestbury.com') ? 'https://deanwestbury.com' : (window.location.origin + window.location.pathname.replace(/index\.html$/, '').replace(/\/$/, ''))) + (currentPage === 'home' ? '' : (currentPage === 'compliance' ? '/?page=compliance' : ('/?unit=' + currentPage))))
     : '';
 
   const renderShareBar = (label: string, alignBetween?: boolean) => {
@@ -427,20 +439,28 @@ export default function App() {
 
             <button
               onClick={() => navigateTo('green')}
-              className={'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 transition-colors ' + (currentPage === 'green' ? 'bg-emerald-50 font-bold text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800' : 'text-neutral-600 hover:text-emerald-700 dark:text-neutral-400 dark:hover:text-emerald-300')}
+              className={'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 transition-colors whitespace-nowrap shrink-0 ' + (currentPage === 'green' ? 'bg-emerald-50 font-bold text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800' : 'text-neutral-600 hover:text-emerald-700 dark:text-neutral-400 dark:hover:text-emerald-300')}
             >
               <span className="h-2 w-2 rounded-full bg-emerald-500"></span>
               <span>Green Apt</span>
             </button>
 
+            <button
+              onClick={() => navigateTo('compliance')}
+              className={'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 transition-colors whitespace-nowrap shrink-0 ' + (currentPage === 'compliance' ? 'bg-blue-50 font-bold text-blue-800 dark:bg-blue-950/50 dark:text-blue-300 border border-blue-300 dark:border-blue-800' : 'text-neutral-600 hover:text-blue-700 dark:text-neutral-400 dark:hover:text-blue-300')}
+            >
+              <ShieldCheck className="h-3.5 w-3.5" />
+              <span>Compliance</span>
+            </button>
+
             {currentPage === 'home' && (
               <>
-                <a href="#floor-plans" className="rounded-lg px-2.5 py-1.5 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">Floor Plans</a>
-                <a href="#specs" className="rounded-lg px-2.5 py-1.5 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">Specs</a>
+                <a href="#floor-plans" className="rounded-lg px-2.5 py-1.5 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white whitespace-nowrap shrink-0">Floor Plans</a>
+                <a href="#specs" className="rounded-lg px-2.5 py-1.5 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white whitespace-nowrap shrink-0">Specs</a>
               </>
             )}
 
-            <a href="#inquire" className="rounded-lg px-2.5 py-1.5 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white">Inquire</a>
+            <a href="#inquire" className="rounded-lg px-2.5 py-1.5 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white whitespace-nowrap shrink-0">Inquire</a>
           </nav>
 
           <a
@@ -500,10 +520,14 @@ export default function App() {
                         <Camera className="h-4 w-4" />
                         <span>Browse Aldanmar Views</span>
                       </a>
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         <button onClick={() => navigateTo('blue')} className="rounded-xl border border-sky-300 bg-sky-50 px-3 py-2.5 text-xs font-bold text-sky-800 hover:bg-sky-100 transition-colors">Blue Apt</button>
                         <button onClick={() => navigateTo('red')} className="rounded-xl border border-rose-300 bg-rose-50 px-3 py-2.5 text-xs font-bold text-rose-800 hover:bg-rose-100 transition-colors">Red Apt</button>
                         <button onClick={() => navigateTo('green')} className="rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition-colors">Green Apt</button>
+                        <button onClick={() => navigateTo('compliance')} className="inline-flex items-center gap-1.5 rounded-xl border border-neutral-300 bg-white px-3 py-2.5 text-xs font-bold text-neutral-800 hover:border-blue-400 hover:text-blue-700 transition-colors">
+                          <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+                          <span>Title &amp; Compliance</span>
+                        </button>
                       </div>
                     </div>
                   </div>
@@ -746,6 +770,16 @@ export default function App() {
                       <span className="font-mono text-xs font-bold text-blue-600">{feat.number}.</span>
                       <h3 className="mt-2 text-base font-bold text-neutral-900 dark:text-white">{feat.title}</h3>
                       <p className="mt-2 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">{feat.description}</p>
+                      {feat.id === 'title-documentation' && (
+                        <button
+                          type="button"
+                          onClick={() => navigateTo('compliance')}
+                          className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:underline dark:text-blue-400"
+                        >
+                          <span>View Compliance &amp; Permits</span>
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </button>
+                      )}
                     </div>
                   ))}
                 </div>
@@ -910,6 +944,12 @@ export default function App() {
               </div>
             </section>
           </>
+        ) : currentPage === 'compliance' ? (
+          <CompliancePage
+            siteData={siteData}
+            onNavigate={navigateTo}
+            renderShareBar={renderShareBar}
+          />
         ) : (
           /* Dedicated Apartment Page */
           <div className="py-12">
@@ -1167,6 +1207,7 @@ export default function App() {
           <div className="flex flex-wrap items-center justify-center gap-6 pt-2 text-xs font-semibold text-neutral-600 dark:text-neutral-400">
             <a href={'mailto:' + (siteData.ownerEmail || 'aldanmar@deanwestbury.com')} className="font-mono text-blue-600 hover:underline">{siteData.ownerEmail || 'aldanmar@deanwestbury.com'}</a>
             {siteData.ownerPhone && <span>{siteData.ownerPhone}</span>}
+            <button type="button" onClick={() => navigateTo('compliance')} className="hover:text-blue-600">Property Compliance</button>
             <a href={siteData.externalMedia?.googleMapsUrl || '#'} target="_blank" rel="noopener noreferrer" className="hover:text-blue-600">Google Maps</a>
             <a href={siteData.externalMedia?.waybackMachineUrl || '#'} target="_blank" rel="noopener noreferrer" className="hover:text-blue-600">Wayback Machine</a>
           </div>
