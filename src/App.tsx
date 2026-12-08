@@ -600,6 +600,7 @@ export default function App() {
                 <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {filteredViews.map((item: any, idx: number) => {
                     const isTallWaterView = item.id === 'view-water-approach' || (item.image && item.image.includes('ViewFromWater_9389de11'));
+                    const isAnnotatedDiagram = item.id === 'view-apartment-separations' || (item.image && item.image.includes('ApartmentsSeparations_055d2ed1'));
                     const isHeroAerialView = item.id === 'view-hero' || (item.image && item.image.includes('AldanmarFullView'));
                     return (
                       <figure
@@ -611,11 +612,11 @@ export default function App() {
                         })}
                         className={'group flex flex-col cursor-pointer overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-xs transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-neutral-800 dark:bg-neutral-900 ' + (isTallWaterView ? 'sm:row-span-2 h-full' : '')}
                       >
-                        <div className={'relative w-full overflow-hidden ' + (isTallWaterView ? 'aspect-3/4 sm:aspect-auto sm:flex-1 bg-neutral-950 flex items-center justify-center' : 'aspect-16/10 bg-neutral-800')}>
+                        <div className={'relative w-full overflow-hidden ' + (isTallWaterView ? 'aspect-3/4 sm:aspect-auto sm:flex-1 bg-neutral-950 flex items-center justify-center' : (isAnnotatedDiagram ? 'aspect-16/10 bg-neutral-950 flex items-center justify-center' : 'aspect-16/10 bg-neutral-800'))}>
                           <img
                             src={item.image}
                             alt={item.title}
-                            className={'h-full w-full transition-transform duration-500 group-hover:scale-105 ' + (isTallWaterView ? 'object-contain' : (isHeroAerialView ? 'object-cover object-bottom' : 'object-cover'))}
+                            className={'h-full w-full transition-transform duration-500 group-hover:scale-105 ' + (isTallWaterView || isAnnotatedDiagram ? 'object-contain' : (isHeroAerialView ? 'object-cover object-bottom' : 'object-cover'))}
                             loading="lazy"
                           />
                           <div className="absolute top-3 left-3 rounded bg-blue-600/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">{item.category}</div>

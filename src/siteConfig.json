@@ -60,6 +60,16 @@
       "caption": "Direct ocean-level approach from the calm waters of Dulangan Bay looking toward the beachfront retaining wall, gated stairs, and three terraced villa levels."
     },
     {
+      "id": "view-apartment-separations",
+      "title": "Casa Santana Apartment Layout & Unit Boundaries (Blue, Red & Green)",
+      "fileName": "ApartmentsSeparations_055d2ed1.jpg",
+      "size": "243 KB",
+      "modified": "Unit Delineation Diagram",
+      "category": "exterior",
+      "image": "./assets/aistudio/ApartmentsSeparations_055d2ed1.jpg",
+      "caption": "Annotated entire-building elevation delineating each residence: Blue Apartment (top floor, 2 bedrooms, direct road access), Red Apartment (2 floors with internal stairs), and Green Apartment (2 floors with internal & external stairs)."
+    },
+    {
       "id": "view-road-front",
       "title": "Road Front",
       "fileName": "Front3.jpg",

@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://deanwestbury.com</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -20,6 +20,11 @@
       <image:loc>https://deanwestbury.com/assets/aistudio/ViewFromWater_9389de11.jpg</image:loc>
       <image:title>Casa Santana Viewed from Dulangan Bay Waterline</image:title>
       <image:caption>Direct ocean-level approach from the calm waters of Dulangan Bay looking toward the beachfront retaining wall, gated stairs, and three terraced villa levels.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://deanwestbury.com/assets/aistudio/ApartmentsSeparations_055d2ed1.jpg</image:loc>
+      <image:title>Casa Santana Apartment Layout &amp; Unit Boundaries (Blue, Red &amp; Green)</image:title>
+      <image:caption>Annotated entire-building elevation delineating each residence: Blue Apartment (top floor, 2 bedrooms, direct road access), Red Apartment (2 floors with internal stairs), and Green Apartment (2 floors with internal &amp; external stairs).</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://deanwestbury.com/assets/drive/blue/Front3.jpg</image:loc>
@@ -89,7 +94,7 @@
   </url>
   <url>
     <loc>https://deanwestbury.com/?unit=blue</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -220,7 +225,7 @@
   </url>
   <url>
     <loc>https://deanwestbury.com/?unit=red</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -356,7 +361,7 @@
   </url>
   <url>
     <loc>https://deanwestbury.com/?unit=green</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -507,7 +512,7 @@
   </url>
   <url>
     <loc>https://deanwestbury.com/?page=compliance</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
